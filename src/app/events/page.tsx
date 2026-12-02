@@ -5,7 +5,7 @@ export default function EventsPage() {
   const events = getEvents();
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-16">
+    <div className="mx-auto w-full max-w-5xl px-4 py-16 bg-pink-100">
       <p className="font-space-mono text-xs uppercase tracking-widest text-zinc-500">
         Upcoming
       </p>
@@ -20,9 +20,9 @@ export default function EventsPage() {
         {events.map((event) => (
           <li
             key={event.id}
-            className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
+            className="overflow-hidden border-2 border-pink-200 bg-white shadow-sm transition-shadow hover:shadow-md"
           >
-            <div className="aspect-[4/3] overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+            <div className="aspect-4/3 overflow-hidden bg-zinc-200 dark:bg-zinc-800">
               <Image
                 src={event.image}
                 alt={event.title}
@@ -37,7 +37,7 @@ export default function EventsPage() {
               <p className="font-space-mono text-xs uppercase tracking-widest text-zinc-500">
                 {event.date}
               </p>
-              <h2 className="mt-1 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+              <h2 className="mt-1 text-lg font-semibold tracking-tight text-pink-700">
                 {event.title}
               </h2>
               <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">

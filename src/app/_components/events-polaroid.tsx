@@ -16,7 +16,7 @@ function Peg() {
   return (
     <div
       aria-hidden
-      className="relative z-10 h-7 w-3.5 rounded-[2px] bg-gradient-to-b from-amber-200 via-amber-400 to-amber-700 shadow-[0_1px_2px_rgba(0,0,0,0.35)] sm:h-8 sm:w-4"
+      className="relative z-10 h-7 w-3.5 rounded-xs bg-linear-to-b from-amber-200 via-amber-400 to-amber-700 shadow-[0_1px_2px_rgba(0,0,0,0.35)] sm:h-8 sm:w-4"
     >
       <div className="absolute inset-x-0.5 top-1/2 h-px -translate-y-1/2 bg-amber-900/70" />
       <div className="absolute inset-x-0.5 top-1.5 h-px bg-amber-900/40" />
@@ -31,7 +31,7 @@ export function EventsPolaroid() {
   return (
     <section
       id="events"
-      className="w-full bg-zinc-950 py-10 sm:py-14"
+      className="w-full bg-linear-to-b from-rose-100 via-pink-50 to-pink-100 py-10 sm:py-14"
       aria-labelledby="events-polaroid-heading"
     >
       <div className="mx-auto mb-8 w-full max-w-5xl px-4 sm:mb-10">
@@ -40,7 +40,7 @@ export function EventsPolaroid() {
         </p>
         <h2
           id="events-polaroid-heading"
-          className="text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl"
+          className="text-3xl font-semibold tracking-tight text-rose-900 sm:text-4xl md:text-5xl"
         >
           Events on the line
         </h2>
@@ -88,7 +88,7 @@ export function EventsPolaroid() {
                 >
                   <Peg />
                   <div className="h-5 w-px bg-zinc-700/70 sm:h-6" />
-                  <figure className="w-36 rounded-sm bg-white p-2 pb-3 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.45),0_8px_10px_-6px_rgba(0,0,0,0.35)] sm:w-44 md:w-52 lg:w-56">
+                  <figure className="w-48 rounded-sm bg-white p-2 pb-3 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.45),0_8px_10px_-6px_rgba(0,0,0,0.35)] sm:w-44 md:w-52 lg:w-56">
                     <div className="aspect-square overflow-hidden bg-zinc-200">
                       <Image
                         src={event.image}
