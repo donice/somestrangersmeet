@@ -5,26 +5,22 @@ import { EventsPolaroid } from "./_components/events-polaroid";
 export default function HomePage() {
   return (
     <>
-      <div className="relative overflow-hidden bg-yellow-500 py-40">
+      <div className="relative overflow-hidden bg-purple-500/40 pt-40 pb-48">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0"
+          className="animate-eclipse-drift pointer-events-none absolute -inset-[6%]"
           style={{
             backgroundImage: [
-              "radial-gradient(circle at 12% 18%, rgb(250 204 21 / 0.2) 0 14px, transparent 15px)",
-              "radial-gradient(ellipse 10px 18px at 28% 72%, rgb(250 204 21 / 0.2) 0, transparent 100%)",
-              "radial-gradient(circle at 41% 34%, rgb(250 204 21 / 0.2) 0 8px, transparent 9px)",
-              "radial-gradient(ellipse 20px 12px at 58% 12%, rgb(250 204 21 / 0.2) 0, transparent 100%)",
-              "radial-gradient(circle at 72% 58%, rgb(250 204 21 / 0.2) 0 18px, transparent 19px)",
-              "radial-gradient(circle at 88% 22%, rgb(250 204 21 / 0.2) 0 10px, transparent 11px)",
-              "radial-gradient(ellipse 14px 10px at 16% 48%, rgb(250 204 21 / 0.2) 0, transparent 100%)",
-              "radial-gradient(circle at 52% 86%, rgb(250 204 21 / 0.2) 0 12px, transparent 13px)",
-              "radial-gradient(ellipse 12px 20px at 94% 78%, rgb(250 204 21 / 0.2) 0, transparent 100%)",
-              "radial-gradient(circle at 34% 8%, rgb(250 204 21 / 0.2) 0 6px, transparent 7px)",
-              "radial-gradient(circle at 64% 40%, transparent 0 10px, rgb(250 204 21 / 0.2) 11px 12px, transparent 13px)",
-              "radial-gradient(ellipse 18px 8px at 8% 90%, rgb(250 204 21 / 0.2) 0, transparent 100%)",
-              "radial-gradient(circle at 96% 48%, transparent 0 8px, rgb(250 204 21 / 0.2) 9px 10px, transparent 11px)",
-              "radial-gradient(ellipse 9px 14px at 46% 62%, rgb(250 204 21 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 120px 70px at 10% 20%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 90px 130px at 30% 75%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 150px 60px at 55% 15%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 70px 140px at 75% 55%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 130px 100px at 92% 25%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 160px 80px at 18% 88%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 100px 120px at 48% 60%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 140px 70px at 85% 85%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 80px 160px at 5% 55%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
+              "radial-gradient(ellipse 110px 90px at 65% 90%, rgb(236 72 153 / 0.2) 0, transparent 100%)",
             ].join(","),
           }}
         />
@@ -34,7 +30,7 @@ export default function HomePage() {
           </span>
           <h1 className="text-7xl font-semibold leading-14 text-rose-950">
             Come as Strangers,
-            <br /> Leave a friends
+            <br /> Leave as friends
           </h1>
           <Link
             href="#events"
@@ -44,6 +40,19 @@ export default function HomePage() {
             <ArrowRight className="animate-arrow-nudge" aria-hidden />
           </Link>
         </div>
+        {/** biome-ignore lint/a11y/noSvgWithoutTitle: <explanation> */}
+        <svg
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-24 w-full sm:h-32 md:h-40"
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="currentColor"
+            className="text-green-100"
+            d="M0 96 C 180 160, 360 40, 540 80 S 900 160, 1080 96 S 1320 40, 1440 80 L 1440 160 L 0 160 Z"
+          />
+        </svg>
       </div>
       <EventsPolaroid />
     </>

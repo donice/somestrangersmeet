@@ -31,7 +31,7 @@ export function EventsPolaroid() {
   return (
     <section
       id="events"
-      className="w-full bg-linear-to-b from-rose-100 via-pink-50 to-pink-100 py-10 sm:py-14"
+      className="w-full bg-green-100 py-10 sm:py-14"
       aria-labelledby="events-polaroid-heading"
     >
       <div className="mx-auto mb-8 w-full max-w-5xl px-4 sm:mb-10">
