@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/games",
+      "destination": "https://smmgames.vercel.app/games"
+    },
+    {
+      "source": "/games/:path*",
+      "destination": "https://smmgames.vercel.app/games/:path*"
+    }
+  ]
+}
