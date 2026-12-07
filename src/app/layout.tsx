@@ -16,6 +16,7 @@ const spaceMono = Geist_Pixel({
   variable: "--font-space-mono",
   subsets: ["latin"],
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const sarina = Damion({

@@ -26,7 +26,13 @@ function InstagramIcon() {
   );
 }
 
-export function SiteFooter() {
+async function getCachedYear(): Promise<number> {
+  "use cache";
+  return new Date().getFullYear();
+}
+
+export async function SiteFooter() {
+  const year = await getCachedYear();
   return (
     <footer className="border-t border-zinc-800 bg-black text-zinc-300">
       <div className="mx-auto w-full max-w-5xl px-4 py-12">
@@ -87,7 +93,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-zinc-800 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} somestrangersmeet</p>
+          <p>© {year} somestrangersmeet</p>
           <p className="font-space-mono uppercase tracking-widest">
             Strangers welcome.
           </p>
