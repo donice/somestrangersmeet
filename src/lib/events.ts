@@ -18,6 +18,8 @@ export type EventItem = {
   location: string;
   image: string;
   url: string | null;
+  startsAt: string;
+  endsAt: string | null;
 };
 
 const LAGOS_TZ = "Africa/Lagos";
@@ -80,7 +82,19 @@ export function toEventItem(record: EventRecord): EventItem {
     location: record.location,
     image: record.imageUrl ?? fallbackEventImage(record.id),
     url: record.url,
+    startsAt: record.startsAt,
+    endsAt: record.endsAt,
   };
+}
+
+/** The event counts as over once its end time (or start time, if unset) has passed. */
+export function isEventPast(
+  item: Pick<EventItem, "startsAt" | "endsAt">,
+  now = new Date(),
+): boolean {
+  const cutoff = new Date(item.endsAt ?? item.startsAt).getTime();
+  if (Number.isNaN(cutoff)) return false;
+  return now.getTime() >= cutoff;
 }
 
 /** Used when Supabase is unreachable or unconfigured. */

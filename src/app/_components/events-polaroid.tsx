@@ -89,7 +89,7 @@ export async function EventsPolaroid() {
                 >
                   <Peg />
                   <div className="h-5 w-px bg-zinc-700/70 sm:h-6" />
-                  <figure className="w-48 rounded-sm bg-white p-2 pb-3 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.45),0_8px_10px_-6px_rgba(0,0,0,0.35)] sm:w-44 md:w-52 lg:w-56">
+                  <figure className="rounded-sm bg-white p-2 pb-3 shadow-2xl w-56 lg:w-64">
                     <div className="aspect-square overflow-hidden bg-zinc-200">
                       <Image
                         src={event.image}

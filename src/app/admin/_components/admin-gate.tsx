@@ -1,5 +1,5 @@
-import { isAdmin } from "@/lib/admin-auth";
 import { connection } from "next/server";
+import { isAdmin } from "@/lib/admin-auth";
 import { AdminDashboard } from "./admin-dashboard";
 import { LoginForm } from "./login-form";
 

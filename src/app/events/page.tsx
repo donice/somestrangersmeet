@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Suspense } from "react";
-import { type EventItem, toEventItem } from "@/lib/events";
+import { type EventItem, isEventPast, toEventItem } from "@/lib/events";
 import { getPublishedEvents } from "@/lib/events-data";
 
 function EventsGridSkeleton() {
@@ -47,9 +47,10 @@ async function EventsGrid() {
 }
 
 function EventCard({ event }: { event: EventItem }) {
+  const past = isEventPast(event);
   return (
-    <li className="flex flex-col overflow-hidden border-2 border-pink-200 bg-white shadow-sm transition-shadow hover:shadow-md">
-      <div className="aspect-4/3 overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+    <li className="flex flex-col overflow-hidden hover:shadow-md">
+      <div className="rounded-3xl aspect-5/4 overflow-hidden bg-zinc-200 dark:bg-zinc-800">
         <Image
           src={event.image}
           alt={event.title}
@@ -60,16 +61,17 @@ function EventCard({ event }: { event: EventItem }) {
           className="h-full w-full object-cover"
         />
       </div>
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col justify-center items-center p-4 sm:p-5">
+
+        <h2 className="mt-1 text-2xl font-semibold tracking-tight text-pink-900">
+          {event.title}
+        </h2>
         <p className="font-space-mono text-xs uppercase tracking-widest text-zinc-500">
           {event.date}
         </p>
-        <h2 className="mt-1 text-lg font-semibold tracking-tight text-pink-700">
-          {event.title}
-        </h2>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+        {/* <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           {event.location}
-        </p>
+        </p> */}
         {event.description && (
           <p className="mt-2 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
             {event.description}
@@ -80,9 +82,9 @@ function EventCard({ event }: { event: EventItem }) {
             href={event.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-pink-700 underline-offset-2 hover:underline"
+            className="mt-4 mx-auto inline-flex items-center justify-center self-start rounded-full bg-pink-600 px-5 py-2 text-sm font-bold text-amber-50 transition-colors hover:bg-pink-700"
           >
-            Details →
+            {past ? "See Recap" : "Get ticket"}
           </a>
         )}
       </div>
@@ -96,7 +98,7 @@ export default function EventsPage() {
       <p className="font-space-mono text-xs uppercase tracking-widest text-zinc-500">
         Upcoming
       </p>
-      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+      <h1 className="text-brown-500 font-semibold tracking-tight text-5xl">
         Events
       </h1>
       <p className="mt-2 max-w-xl text-sm text-zinc-600 dark:text-zinc-400 sm:text-base">
