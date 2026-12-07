@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { getEvents } from "@/lib/events";
+import { toEventItem } from "@/lib/events";
+import { getPublishedEvents } from "@/lib/events-data";
 
 const ROTATIONS = [
   "-rotate-3",
@@ -25,8 +26,8 @@ function Peg() {
   );
 }
 
-export function EventsPolaroid() {
-  const events = getEvents();
+export async function EventsPolaroid() {
+  const events = (await getPublishedEvents()).map(toEventItem);
 
   return (
     <section

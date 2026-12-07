@@ -1,70 +1,176 @@
+export type EventRecord = {
+  id: string;
+  name: string;
+  description: string | null;
+  location: string;
+  startsAt: string;
+  endsAt: string | null;
+  url: string | null;
+  imageUrl: string | null;
+  published: boolean;
+};
+
 export type EventItem = {
   id: string;
   title: string;
+  description: string | null;
   date: string;
   location: string;
   image: string;
+  url: string | null;
 };
 
-const events: EventItem[] = [
+const LAGOS_TZ = "Africa/Lagos";
+const LAGOS_UTC_OFFSET = "+01:00";
+
+export function formatEventDate(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const day = new Intl.DateTimeFormat("en-US", {
+    day: "numeric",
+    month: "short",
+    timeZone: LAGOS_TZ,
+  }).format(date);
+  const time = new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: LAGOS_TZ,
+  }).format(date);
+  return `${day} · ${time}`;
+}
+
+/** "2026-12-11T17:00" (Lagos local time) → ISO string, or null if invalid. */
+export function datetimeLocalToIso(value: string): string | null {
+  const trimmed = value.trim();
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(trimmed)) return null;
+  const normalized = trimmed.length === 16 ? `${trimmed}:00` : trimmed;
+  const date = new Date(`${normalized}${LAGOS_UTC_OFFSET}`);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+}
+
+/** ISO string → "2026-12-11T17:00" in Lagos local time. */
+export function isoToDatetimeLocal(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: LAGOS_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const get = (type: string) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+}
+
+export function fallbackEventImage(id: string): string {
+  return `https://picsum.photos/seed/${id}/400/300`;
+}
+
+export function toEventItem(record: EventRecord): EventItem {
+  return {
+    id: record.id,
+    title: record.name,
+    description: record.description,
+    date: formatEventDate(record.startsAt),
+    location: record.location,
+    image: record.imageUrl ?? fallbackEventImage(record.id),
+    url: record.url,
+  };
+}
+
+/** Used when Supabase is unreachable or unconfigured. */
+export const seedEvents: EventRecord[] = [
   {
-    id: "e1",
-    title: "Tarkwa Bay Sunset",
-    date: "11 Dec",
+    id: "seed-1",
+    name: "Tarkwa Bay Sunset",
+    description: "Golden hour by the water — bring a blanket.",
     location: "Tarkwa Bay, Lagos",
-    image: "https://picsum.photos/seed/tarkwa/400/400",
+    startsAt: "2026-12-11T17:00:00+01:00",
+    endsAt: null,
+    url: null,
+    imageUrl: "https://picsum.photos/seed/tarkwa/400/400",
+    published: true,
   },
   {
-    id: "e2",
-    title: "Strangers Brunch",
-    date: "18 Dec",
+    id: "seed-2",
+    name: "Strangers Brunch",
+    description: "Pastries, coffee, and names you will not forget.",
     location: "Victoria Island",
-    image: "https://picsum.photos/seed/brunch/400/400",
+    startsAt: "2026-12-18T11:00:00+01:00",
+    endsAt: null,
+    url: null,
+    imageUrl: "https://picsum.photos/seed/brunch/400/400",
+    published: true,
   },
   {
-    id: "e3",
-    title: "Beach Volleyball",
-    date: "24 Dec",
+    id: "seed-3",
+    name: "Beach Volleyball",
+    description: "Casual games, no experience needed.",
     location: "Elegushi Beach",
-    image: "https://picsum.photos/seed/volley/400/400",
+    startsAt: "2026-12-24T16:00:00+01:00",
+    endsAt: null,
+    url: null,
+    imageUrl: "https://picsum.photos/seed/volley/400/400",
+    published: true,
   },
   {
-    id: "e4",
-    title: "NYE Bonfire",
-    date: "31 Dec",
+    id: "seed-4",
+    name: "NYE Bonfire",
+    description: "Ring in the new year around the fire.",
     location: "Tarkwa Bay, Lagos",
-    image: "https://picsum.photos/seed/bonfire/400/400",
+    startsAt: "2026-12-31T20:00:00+01:00",
+    endsAt: null,
+    url: null,
+    imageUrl: "https://picsum.photos/seed/bonfire/400/400",
+    published: true,
   },
   {
-    id: "e5",
-    title: "First Meetup 2027",
-    date: "4 Jan",
+    id: "seed-5",
+    name: "First Meetup 2027",
+    description: "First hangout of the year — everyone is welcome.",
     location: "Lekki Phase 1",
-    image: "https://picsum.photos/seed/meetup/400/400",
+    startsAt: "2027-01-04T17:00:00+01:00",
+    endsAt: null,
+    url: null,
+    imageUrl: "https://picsum.photos/seed/meetup/400/400",
+    published: true,
   },
   {
-    id: "e6",
-    title: "Photo Walk",
-    date: "10 Jan",
+    id: "seed-6",
+    name: "Photo Walk",
+    description: "Wander the city and shoot what catches your eye.",
     location: "Onikan Heritage",
-    image: "https://picsum.photos/seed/photowalk/400/400",
+    startsAt: "2027-01-10T10:00:00+01:00",
+    endsAt: null,
+    url: null,
+    imageUrl: "https://picsum.photos/seed/photowalk/400/400",
+    published: true,
   },
   {
-    id: "e7",
-    title: "Sunrise Yoga",
-    date: "17 Jan",
+    id: "seed-7",
+    name: "Sunrise Yoga",
+    description: "Start the day slow, together.",
     location: "Ikoyi Shoreline",
-    image: "https://picsum.photos/seed/yoga/400/400",
+    startsAt: "2027-01-17T06:30:00+01:00",
+    endsAt: null,
+    url: null,
+    imageUrl: "https://picsum.photos/seed/yoga/400/400",
+    published: true,
   },
   {
-    id: "e8",
-    title: "Open Mic Night",
-    date: "24 Jan",
+    id: "seed-8",
+    name: "Open Mic Night",
+    description: "Sing, recite, or just cheer people on.",
     location: "Yaba Creative Hub",
-    image: "https://picsum.photos/seed/openmic/400/400",
+    startsAt: "2027-01-24T19:00:00+01:00",
+    endsAt: null,
+    url: null,
+    imageUrl: "https://picsum.photos/seed/openmic/400/400",
+    published: true,
   },
 ];
-
-export function getEvents(): EventItem[] {
-  return events;
-}

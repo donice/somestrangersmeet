@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { EventsPolaroid } from "./_components/events-polaroid";
 
 export default function HomePage() {
@@ -40,7 +41,7 @@ export default function HomePage() {
             <ArrowRight className="animate-arrow-nudge" aria-hidden />
           </Link>
         </div>
-        {/** biome-ignore lint/a11y/noSvgWithoutTitle: <explanation> */}
+        {/* biome-ignore lint/a11y/noSvgWithoutTitle: decorative wave divider */}
         <svg
           aria-hidden
           className="pointer-events-none absolute inset-x-0 -bottom-px h-24 w-full sm:h-32 md:h-40"
@@ -54,7 +55,15 @@ export default function HomePage() {
           />
         </svg>
       </div>
-      <EventsPolaroid />
+      <Suspense
+        fallback={
+          <section aria-hidden className="w-full bg-green-100 py-10 sm:py-14">
+            <div className="mx-auto h-64 w-full max-w-5xl px-4" />
+          </section>
+        }
+      >
+        <EventsPolaroid />
+      </Suspense>
     </>
   );
 }
