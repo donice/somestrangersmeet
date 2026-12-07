@@ -62,7 +62,6 @@ function EventCard({ event }: { event: EventItem }) {
         />
       </div>
       <div className="flex flex-1 flex-col justify-center items-center p-4 sm:p-5">
-
         <h2 className="mt-1 text-2xl font-semibold tracking-tight text-pink-900">
           {event.title}
         </h2>

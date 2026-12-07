@@ -3,7 +3,7 @@ import Link from "next/link";
 import logo from "@/assets/logo.svg";
 import { Marquee } from "./marquee";
 
-const links = [
+export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/events", label: "Events" },
@@ -31,7 +31,7 @@ export function SiteNav() {
             />
           </Link>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
-            {links.map(({ href, label }) => (
+            {navLinks.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}
