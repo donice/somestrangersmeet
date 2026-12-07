@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-const MESSAGE = "Jurssic on the 11th Dec, at Tarkwa bay";
+const MESSAGE = "Jurassic on the 11th Dec, at Tarkwa bay";
 const COPY_KEYS = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 
 function MarqueeGroup() {

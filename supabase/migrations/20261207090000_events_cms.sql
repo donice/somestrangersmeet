@@ -17,6 +17,12 @@ create table if not exists public.events (
 
 alter table public.events enable row level security;
 
+-- Supabase no longer auto-grants Data API access to new public tables
+-- (change effective 2026-10-30), so grant explicitly. Postgres checks
+-- grants before RLS, so without this every query returns 42501.
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.events to anon;
+
 -- The site is password-gated at the app layer; Supabase only has the
 -- publishable key, so anon needs read/write access to these rows.
 drop policy if exists "events_select" on public.events;
@@ -69,7 +75,7 @@ create policy "event_images_delete" on storage.objects
 
 -- Seed with the current demo line-up (skipped if events already exist)
 insert into public.events (name, description, location, starts_at, image_url)
-select v.name, v.description, v.location, v.starts_at, v.image_url
+select v.name, v.description, v.location, v.starts_at::timestamptz, v.image_url
 from (values
   ('Tarkwa Bay Sunset', 'Golden hour by the water — bring a blanket.', 'Tarkwa Bay, Lagos', '2026-12-11T17:00:00+01:00', 'https://picsum.photos/seed/tarkwa/400/400'),
   ('Strangers Brunch', 'Pastries, coffee, and names you will not forget.', 'Victoria Island', '2026-12-18T11:00:00+01:00', 'https://picsum.photos/seed/brunch/400/400'),
