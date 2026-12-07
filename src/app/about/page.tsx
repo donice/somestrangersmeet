@@ -126,23 +126,23 @@ export default function AboutPage() {
                 creativity and human connection.
               </p>
               <p>
-                He believes some of life&apos;s most interesting experiences
+                She believes some of life&apos;s most interesting experiences
                 happen when we step outside our familiar circles and make room
                 for new people.
               </p>
               <p>
-                That belief inspired him to start Some Strangers Meet: an idea
+                That belief inspired her to start Some Strangers Meet: an idea
                 driven by the desire to create spaces where people can connect,
                 share experiences and build friendships beyond their everyday
                 routines.
               </p>
               <p>
-                Beyond Some Strangers Meet, Donice spends his time building
+                Beyond Some Strangers Meet, Donice spends her time building
                 technology products, exploring ideas, creating content and
                 finding interesting ways to bring people together.
               </p>
               <p>
-                For him, Some Strangers Meet is more than an events platform.
+                For her, Some Strangers Meet is more than an events platform.
                 It&apos;s an opportunity to build a community around something
                 we often overlook: the people we haven&apos;t met yet.
               </p>
@@ -166,7 +166,7 @@ export default function AboutPage() {
 
         <div className="mx-auto mt-10 w-full max-w-5xl px-4">
           <blockquote className="rounded-2xl bg-linear-to-r from-purple-600 via-pink-600 to-rose-600 px-6 py-8 text-lg font-semibold leading-snug text-white sm:px-10 sm:text-2xl">
-            His idea is simple: the world gets a little more interesting when we
+            Her idea is simple: the world gets a little more interesting when we
             stop making everything about ourselves and start making room for
             each other.
           </blockquote>
